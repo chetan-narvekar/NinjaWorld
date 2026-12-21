@@ -1,0 +1,44 @@
+
+name: ShinobiVerse CI/CD
+
+on:
+  push:
+    branches:
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: shinobiverse-deployment
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    runs-on: [self-hosted, Windows, X64]
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Verify Docker
+        shell: powershell
+        run: |
+          docker version
+          docker compose version
+
+      - name: Validate Docker Compose
+        shell: powershell
+        run: |
+          docker compose config --quiet
+
+      - name: Build and deploy
+        shell: powershell
+        run: |
+          docker compose up -d --build
+
+      - name: Verify deployment
+        shell: powershell
+        run: |
+          docker compose ps
