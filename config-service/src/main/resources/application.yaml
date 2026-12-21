@@ -1,0 +1,37 @@
+server:
+  port: 8888
+
+spring:
+  application:
+    name: config-service
+
+  cloud:
+    config:
+      server:
+        git:
+          # This must be the Git repository URL, not the GitHub web page URL.
+          # Override for another repository with CONFIG_GIT_URI.
+          uri: ${CONFIG_GIT_URI}
+          default-label: main
+          search-paths: .
+          clone-on-start: true
+          force-pull: true
+          timeout: 15
+          refresh-rate: 0
+
+        monitor:
+          github:
+            webhook-secret: ${GITHUB_WEBHOOK_SECRET}
+
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:29092}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,busrefresh
+
+  endpoint:
+    health:
+      show-details: always
