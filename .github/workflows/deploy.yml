@@ -18,6 +18,11 @@ jobs:
   build-and-deploy:
     runs-on: [self-hosted, Windows, X64]
 
+    env:
+      CONFIG_GIT_URI: ${{ vars.CONFIG_GIT_URI }}
+      KAFKA_BOOTSTRAP_SERVERS: ${{ vars.KAFKA_BOOTSTRAP_SERVERS }}
+      GITHUB_WEBHOOK_SECRET: ${{ secrets.WEBHOOK_SECRET }}
+
     steps:
       - name: Checkout source code
         uses: actions/checkout@v4
