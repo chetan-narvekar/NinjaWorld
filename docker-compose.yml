@@ -91,7 +91,9 @@ services:
       - "8083:8083"
 
     environment:
-      SPRING_CONFIG_IMPORT: "configserver:http://config-service:8888"
+      SPRING_PROFILES_ACTIVE: docker
+
+      CONFIG_SERVER_URL: http://config-service:8888
       SPRING_CLOUD_CONFIG_LABEL: main
 
       SPRING_DATASOURCE_URL: "jdbc:postgresql://postgres:5432/shinobi_db?currentSchema=auth_service"
