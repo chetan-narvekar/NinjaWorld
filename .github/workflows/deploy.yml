@@ -48,7 +48,10 @@ jobs:
             "shinobi-kafka",
             "config-service",
             "discovery-service",
-            "auth-service"
+            "auth-service",
+            "redis",
+            "control-center-me",
+            "redisinsight"
           )
 
           foreach ($name in $containerNames) {
