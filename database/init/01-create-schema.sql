@@ -1,0 +1,4 @@
+CREATE SCHEMA IF NOT EXISTS auth_service;
+--CREATE SCHEMA IF NOT EXISTS mission_service;
+--CREATE SCHEMA IF NOT EXISTS shinobi_service;
+--CREATE SCHEMA IF NOT EXISTS reward_service;

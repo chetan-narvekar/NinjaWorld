@@ -47,7 +47,8 @@ jobs:
           $containerNames = @(
             "shinobi-kafka",
             "config-service",
-            "discovery-service"
+            "discovery-service",
+            "auth-service"
           )
 
           foreach ($name in $containerNames) {
