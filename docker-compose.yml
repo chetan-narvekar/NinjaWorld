@@ -192,6 +192,13 @@ services:
         condition: service_healthy
     restart: unless-stopped
 
+  zipkin:
+    image: openzipkin/zipkin:3
+    container_name: shinobiverse-zipkin
+    ports:
+      - "9411:9411"
+    restart: unless-stopped
+
 volumes:
   shinobi-kafka-data:
   postgres-data:

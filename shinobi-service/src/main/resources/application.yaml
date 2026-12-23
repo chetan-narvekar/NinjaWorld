@@ -1,0 +1,9 @@
+spring:
+  application:
+    name: shinobi-service
+  config:
+    import: configserver:${CONFIG_SERVER_URL:http://localhost:8888}
+    label: main
+  logging:
+    level:
+      org.springframework.security: TRACE
